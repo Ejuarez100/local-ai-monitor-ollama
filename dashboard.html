@@ -1,0 +1,169 @@
+<!doctype html><html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local AI Monitor · Ollama</title><style>
+:root{color-scheme:dark;--bg:#0a1014;--panel:#111b21;--line:#26363d;--muted:#92a5ad;--green:#53e6a0;--blue:#67b9ff;--amber:#f3bd69}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e6f2f0;font:14px system-ui,sans-serif}
+main{max-width:1380px;margin:auto;padding:28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:25px;margin:4px 0;letter-spacing:-.5px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);margin:0 0 14px}
+p{margin:5px 0;color:var(--muted)}
+.brand{color:var(--green);font-size:11px;font-weight:700;letter-spacing:2px}
+.pill{border:1px solid var(--line);border-radius:18px;padding:8px 13px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.wide{grid-column:span 2}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.value{font-size:32px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--green)}
+.unit{font-size:13px;color:var(--muted);font-weight:400}
+.small{font-size:12px;color:var(--muted);margin-top:6px}
+.bar{height:9px;border-radius:8px;background:#24323b;margin:14px 0 7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.blue{color:var(--blue)}
+.amber{color:var(--amber)}
+.chart{width:100%;height:120px;display:block;margin-top:12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-weight:500}
+a,button{color:var(--green);text-decoration:none;background:#182b25;border:1px solid #345247;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}
+input{background:#0a1014;border:1px solid var(--line);color:#e6f2f0;padding:7px;border-radius:6px;width:90px}
+code{color:var(--blue);overflow-wrap:anywhere}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.model{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.model:last-child{border:0}
+.warning{color:var(--amber)}
+#notice{margin:12px 0;font-size:12px;min-height:16px}
+footer{font-size:12px;color:var(--muted);padding:15px 0;line-height:1.6}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){main{padding:12px}
+.grid{grid-template-columns:1fr}
+.wide{grid-column:span 1}
+.value{font-size:26px}
+}
+
+:root{--bg:#0a1117;--panel:#101c25;--line:#263b48;--muted:#a2b7c4;--green:#6ee7b7;--blue:#7cc9ff}
+header{margin-bottom:18px}
+main{padding:24px 28px}
+.panel{padding:16px 18px}
+.brand{letter-spacing:2.2px}
+h1{font-size:26px;font-weight:630}
+h2{margin-bottom:9px;font-weight:600;font-size:11px}
+.value{font-size:30px;font-weight:600;letter-spacing:-1px}
+.small{line-height:1.5}
+header p{font-size:13px}
+.focus{border-top:2px solid var(--green);background:linear-gradient(125deg,#102c28,#101e27)}
+#route{font-size:12px}
+#model{font-size:17px;letter-spacing:0;overflow-wrap:anywhere}
+.chart{height:110px}
+#decodeChart{height:78px}
+.scroll{max-height:340px;margin-top:16px}
+th{position:sticky;top:0;background:#182934}
+td,th{text-align:right}
+td:nth-child(-n+4),th:nth-child(-n+4){text-align:left}
+td:nth-child(8){color:var(--green);font-weight:600}
+td:nth-child(7){color:var(--blue)}
+.minor{color:var(--muted);font-size:12px}
+.pill{white-space:nowrap}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.status .small{margin-top:0}
+#notice{color:var(--amber);margin:0;min-height:0}
+.pill{background:#0d1920}
+#live{margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.6}
+#live[hidden]{display:none}
+#live strong{color:var(--green)}
+#totals{font-variant-numeric:tabular-nums}
+.between h2{margin:0}
+footer{max-width:110ch}
+footer code{white-space:nowrap}
+a:hover{background:#214339}
+#models .model{padding:5px 0}
+@media(max-width:640px){main{padding:14px}
+.panel{padding:14px}
+header .between{width:100%}
+.value{font-size:26px}
+}
+</style></head>
+<body>
+<main><header><div><div class="brand">LOCAL AI MONITOR &nbsp; / &nbsp; RENDIMIENTO</div><h1>Local AI Monitor · Ollama <span class="unit">v2.2.0</span></h1></div>
+<div class="between"><span class="pill" id="connection">Conectando…</span><a href="/monitor/export.csv" download="ollama_metricas.csv">Exportar CSV ↓</a></div></header>
+<div class="status"><span class="small" id="route"></span><span class="small" id="sample"></span><span id="notice" role="alert"></span></div>
+<div class="grid">
+
+<section class="panel focus">
+<h2 id="decodeLabel">Generación</h2><div class="value" id="decode">—</div><div class="small" id="decodeMode">Esperando a Ollama</div><div class="small" id="mean"></div></section>
+
+<section class="panel">
+<h2>Entrada procesada</h2><div class="value blue" id="prefill">—</div><div class="small" id="promptCount"></div><div class="small" id="ttft"></div></section>
+
+<section class="panel">
+<h2>Tokens de salida · sesión</h2><div class="value" id="tokens">0</div><div class="small" id="totals"></div><div class="small" id="previous"></div></section>
+
+<section class="panel">
+<h2>Último resultado</h2><div class="value blue" id="model">—</div><div class="small" id="lastResult"></div><div class="small" id="lastDate"></div></section></div>
+
+<section class="panel" id="live" hidden><strong>Generando</strong><span id="activeDetail"></span></section>
+<div class="grid">
+
+<section class="panel">
+<h2>GPU · utilización</h2><div class="value" id="gpu">—</div><div class="small" id="gpuName">NVIDIA</div><div class="bar"><i id="gpuBar"></i></div></section>
+<section class="panel">
+<h2>GPU · potencia</h2><div class="value amber" id="power">—</div><div class="small" id="temp">Temperatura: —</div></section>
+<section class="panel">
+<h2>VRAM · GPU 0</h2><div class="value blue" id="vram">—</div><div class="bar"><i id="vramBar" style="background:#67b9ff"></i></div><div class="small" id="vramTotal">—</div></section>
+<section class="panel">
+<h2>RAM · sistema</h2><div class="value" id="ram">—</div><div class="bar"><i id="ramBar" style="background:#ba9df7"></i></div><div class="small" id="ramTotal">—</div></section></div>
+<div class="grid">
+<section class="panel wide">
+<h2>Recursos · GPU / CPU / VRAM / RAM</h2><div class="legend"><span><i class="dot" style="background:#53e6a0"></i>GPU</span><span><i class="dot" style="background:#67b9ff"></i>VRAM</span><span><i class="dot" style="background:#ba9df7"></i>RAM</span><span><i class="dot" style="background:#f3bd69"></i>CPU</span></div><canvas id="usageChart" class="chart"></canvas><div class="small">Últimas 180 muestras · escala 0–100%</div></section>
+<section class="panel wide">
+<h2>GPU · potencia y temperatura</h2><div class="legend"><span><i class="dot" style="background:#f3bd69"></i>Potencia (W, eje izquierdo)</span><span><i class="dot" style="background:#53e6a0"></i>Temperatura (°C, escala 0–100)</span></div><canvas id="powerChart" class="chart"></canvas><div class="small">GPU(s) total en W; temperatura GPU 0</div></section></div>
+<div class="grid">
+<section class="panel wide">
+<h2>Modelos cargados · Ollama</h2><div id="models">Esperando datos…</div></section>
+<section class="panel">
+<h2>CPU · sistema</h2><div class="value" id="cpu">—</div><div class="bar"><i id="cpuBar" style="background:#f3bd69"></i></div><div class="small" id="disk">SSD libre: —</div></section>
+<section class="panel">
+<h2>Energía GPU · sesión</h2><div class="value amber" id="energy">—</div><div class="small">Tarifa por kWh <input id="tariff" type="number" min="0" step="0.01" value="0"></div><div class="small" id="cost">Costo estimado: —</div><div class="small" id="activeEnergy">Con actividad detectada —</div></section></div>
+
+
+<section class="panel"><div class="between">
+<h2>Historial de inferencia</h2><span class="minor">Generación en tokens/s · 50 resultados recientes</span></div>
+<canvas id="decodeChart" class="chart"></canvas>
+<div class="scroll"><table><thead><tr><th>Fecha y hora</th><th>Fuente</th><th>Modelo</th><th>Estado</th><th>Ruta</th><th>Entrada</th><th>Salida</th><th>Generación t/s</th><th>Entrada t/s</th><th>API t/s</th><th>Total s</th><th>Primer dato s</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>El monitor lee los tiempos de Ollama y las respuestas del proxy local <code id="proxyUrl"></code>. Las filas «Anterior» provienen del registro previo y se excluyen de los totales de sesión. El CSV conserva las mediciones capturadas mientras el monitor está abierto. No guarda preguntas ni respuestas. La energía y el costo son estimaciones de la GPU. La velocidad de generación excluye la carga y el procesamiento de entrada. El rendimiento de la API incluye la espera.</footer></main>
+
+<script>
+
+const el=id=>document.getElementById(id); const f=(n,d=1)=>n==null||!Number.isFinite(+n)?'—':Number(n).toLocaleString('es-MX',{maximumFractionDigits:d});const gib=n=>n==null?null:n/1073741824;const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const put=(id,v)=>el(id).textContent=v;const bar=(id,n)=>el(id).style.width=Math.min(100,Math.max(0,n||0))+'%';let last=null;put('proxyUrl','http://127.0.0.1:'+(location.port||80));try{el('tariff').value=localStorage.getItem('tariff')||0}catch{}
+function chart(id,series,max){let c=el(id),r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=r.width,h=r.height;c.width=w*d;c.height=h*d;let x=c.getContext('2d');x.scale(d,d);x.font='10px system-ui';x.strokeStyle='#26363d';x.fillStyle='#92a5ad';let l=32,b=h-17,t=5;for(let i=0;i<=4;i++){let y=b-(b-t)*i/4;x.beginPath();x.moveTo(l,y);x.lineTo(w,y);x.stroke();x.fillText(f(max*i/4,0),0,y+3)}for(let s of series){x.strokeStyle=s.color;x.lineWidth=1.6;x.beginPath();let started=false;for(let i=0;i<s.v.length;i++){let v=s.v[i];if(v==null||!Number.isFinite(+v)){started=false;continue}let px=l+(w-l-3)*(s.v.length===1 ? .5 :i/Math.max(1,s.v.length-1)),py=b-(b-t)*Math.max(0,Math.min(1,v/(s.max||max)));if(!started){x.moveTo(px,py);started=true}else x.lineTo(px,py);if(s.v.length===1){x.lineTo(px+1,py)}}x.stroke()}}
+
+function render(s){
+ last=s;
+ let g=s.gpu[0]||{},r=s.last_valid||{},m=s.ram||{},live=s.active.filter(a=>a.tps!=null);
+ put('connection',s.online?'● Ollama conectado':s.log_ready?'● Solo registro local':'● Sin conexión');
+ el('connection').style.color=s.online?'var(--green)':'var(--amber)';
+ put('route',(s.log_ready?'Registro de Ollama activo':'Registro pendiente')+'   ·   '+(s.online?'API de Ollama conectada':'API sin respuesta'));
+ put('sample',s.sample_time?'Actualizado a las '+s.sample_time.slice(11,19):'');
+ put('notice',[s.log_notice,s.gpu_error?'GPU sin lectura · se mantienen CPU y RAM':'',s.log_error?'No se pudo escribir el CSV':''].filter(Boolean).join(' · '));
+ put('decodeLabel',live.length?'Generación en vivo':'Generación · último resultado');
+ put('decode',f(live.length?live.reduce((n,a)=>n+a.tps,0):r.decode_tps,2)+' t/s');
+ put('decodeMode',live.length?'Velocidad reciente del motor':r.decode_tps!=null?(r.source==='Anterior'?'Recuperado del registro':r.source+' · medición final'):'Esperando una generación');
+ put('mean','Media de sesión  '+f(s.session_mean,2)+' t/s');
+ put('tokens',f(s.counts.tokens,0));put('totals',s.counts.requests+' solicitudes · '+s.counts.errors+' errores');
+ put('previous',s.active.length?s.active.length+' en curso':'Sin actividad en curso');
+ put('prefill',f(r.prefill_tps,2)+' t/s');put('promptCount',r.prompt_tokens==null?'Último resultado':f(r.prompt_tokens,0)+' tokens procesados');
+ put('ttft',r.ttft_s!=null?'Primer fragmento en '+f(r.ttft_s,3)+' s':r.elapsed_s!=null?'Tiempo total '+f(r.elapsed_s,2)+' s':'');
+ put('model',r.model||'—');put('lastResult',r.tokens!=null?f(r.tokens,0)+' tokens de salida · '+r.endpoint:'Aún sin resultados');
+ put('lastDate',r.time?r.time.slice(0,19).replace('T',' · '):'');
+ el('live').hidden=!s.active.length;
+ put('activeDetail',s.active.map(a=>[a.model,a.elapsed+' s',a.tokens?f(a.tokens,0)+' tokens':a.chunks?a.chunks+' fragmentos':'Procesando entrada',a.tps!=null?f(a.tps,2)+' t/s':a.chunk_rate!=null?f(a.chunk_rate,1)+' frag/s':''].filter(Boolean).join(' · ')).join('  |  '));
+put('gpu',f(g.util,0)+'%');put('gpuName',g.name||'Sin lectura de NVIDIA');bar('gpuBar',g.util);put('power',f(g.power)+' W');put('temp','Temperatura: '+f(g.temp,0)+' °C');put('vram',f(g.used==null?null:g.used/1024,2)+' GiB');put('vramTotal',f(g.total==null?null:g.total/1024,2)+' GiB totales');bar('vramBar',g.total?100*g.used/g.total:0);put('ram',f(gib(m.used),2)+' GiB');put('ramTotal',f(gib(m.total),2)+' GiB totales');bar('ramBar',m.percent);put('cpu',f(s.cpu,0)+'%');bar('cpuBar',s.cpu);put('disk','Disco del monitor libre: '+f(gib(s.disk?.free),0)+' GiB');put('energy',f(s.energy,5)+' kWh');put('cost','Costo GPU estimado · '+f(s.energy*Math.max(0,Number(el('tariff').value)||0),4)+'');put('activeEnergy','Con actividad detectada · '+f(s.active_energy,5)+' kWh');el('models').innerHTML=s.models.length?s.models.map(m=>`<div class="model"><strong>${esc(m.name||m.model)}</strong><p>Contexto configurado: ${f(m.context_length,0)} · Cuantización: ${esc(m.details?.quantization_level)}</p><div class="bar"><i style="width:${Math.min(100,Math.max(0,m.size?100*(m.size_vram||0)/m.size:0))}%"></i></div><p>${f(gib(m.size_vram),2)} / ${f(gib(m.size),2)} GiB asignados a VRAM / tamaño reportado</p></div>`).join(''):'<p>No hay modelos cargados o Ollama está desconectado.</p>';
+ el('rows').innerHTML=s.history.length?s.history.map(r=>'<tr>'+[r.time?.slice(5,19).replace('T',' '),r.source,r.model,r.status,r.endpoint,f(r.prompt_tokens,0),f(r.tokens,0),f(r.decode_tps,2),f(r.prefill_tps,2),f(r.api_tps,2),f(r.elapsed_s,2),f(r.ttft_s,3)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="12">Abre Ollama y envía un mensaje para ver tu primera medición.</td></tr>';
+let h=s.samples;chart('usageChart',[['gpu','#53e6a0'],['vram','#67b9ff'],['ram','#ba9df7'],['cpu','#f3bd69']].map(([k,color])=>({color,v:h.map(x=>x[k])})),100);let pmax=Math.max(100,g.limit||0,...h.map(x=>x.power||0));chart('powerChart',[{color:'#f3bd69',v:h.map(x=>x.power)},{color:'#53e6a0',v:h.map(x=>x.temp),max:100}],Math.ceil(pmax/50)*50);let ds=s.history.slice(0,50).reverse().map(r=>r.decode_tps);chart('decodeChart',[{color:'#53e6a0',v:ds}],Math.max(100,Math.ceil(Math.max(0,...ds.map(x=>x||0))/25)*25))}
+async function poll(){try{let r=await fetch('/monitor/api/status',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch(e){put('connection','Monitor desconectado');put('notice','Se interrumpió la conexión. Comprueba que el monitor esté abierto.');put('route','');el('live').hidden=true}finally{setTimeout(poll,1500)}}el('tariff').addEventListener('input',()=>{try{localStorage.setItem('tariff',el('tariff').value)}catch{}if(last)render(last)});window.addEventListener('resize',()=>{if(last)render(last)});poll();
+</script></body></html>
